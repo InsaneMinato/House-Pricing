@@ -2,8 +2,6 @@ import pandas as pd
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error, median_absolute_error
-from scipy import sparse
-from sklearn.linear_model import Ridge
 
 
 useful_columns = [
@@ -27,11 +25,12 @@ df = pd.read_csv(
 )
 
 df = df.dropna(subset=['Valeur fonciere',
-                        'Surface terrain',
                         'Surface reelle bati',
                         'Nombre pieces principales',
                         'Code postal'])
 
+
+df['Surface terrain'] = df['Surface terrain'].fillna(0)
 df = df[df['Nature mutation'] == 'Vente']
 df = df[df['Type local'].isin(['Maison', 'Appartement'])]
 df = df[df['Code departement'] == '75']
